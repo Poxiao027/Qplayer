@@ -1,0 +1,159 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(108, 92, 231, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 80% at 10% 10%, rgba(46, 204, 113, 0.02) 0%, transparent 50%),
+    var(--bg-primary);
+}
+
+.app-container.fullscreen {
+  background: #000;
+}
+
+.app-container.fullscreen.cursor-hidden,
+.app-container.fullscreen.cursor-hidden * {
+  cursor: none !important;
+}
+
+.app-container:fullscreen {
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container:fullscreen .app-titlebar-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
+.app-container:fullscreen .app-controlbar-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+}
+
+.app-container:fullscreen .app-toolbar-wrap {
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 25;
+  height: fit-content;
+  padding-top: 36px;
+  box-sizing: border-box;
+}
+
+.app-container.fullscreen .app-toolbar-wrap {
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 25;
+  height: fit-content;
+  padding-top: 36px;
+  box-sizing: border-box;
+}
+
+.app-container.fullscreen .app-titlebar-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
+.app-container.fullscreen .app-controlbar-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
+.app-titlebar-wrap {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+}
+
+.app-controlbar-wrap {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+}
+
+.app-titlebar-wrap.hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-controlbar-wrap.hidden {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+}
+
+.app-panel-wrap {
+  transition: opacity 0.4s ease;
+}
+
+.app-container:fullscreen .app-panel-wrap {
+  position: relative;
+  z-index: 21;
+}
+
+.app-container.fullscreen .app-panel-wrap {
+  position: relative;
+  z-index: 21;
+}
+
+.app-panel-wrap.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-toolbar-wrap {
+  transition: opacity 0.4s ease;
+}
+
+.app-toolbar-wrap.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-container.drag-over::after {
+  content: '放开以添加文件';
+  position: absolute;
+  inset: 0;
+  border: 3px dashed var(--accent-primary);
+  border-radius: 0;
+  background: rgba(108, 92, 231, 0.1);
+  z-index: 1000;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--accent-secondary);
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  animation: pulse 1.5s ease infinite;
+}

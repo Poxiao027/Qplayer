@@ -1,0 +1,167 @@
+.mpv-player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+.mpv-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #aaa;
+  font-size: 14px;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.mpv-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #6c5ce7;
+  border-radius: 50%;
+  animation: mpv-spin 0.8s linear infinite;
+}
+
+@keyframes mpv-spin {
+  to { transform: rotate(360deg); }
+}
+
+.mpv-download-prompt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ccc;
+  font-size: 13px;
+  z-index: 20;
+  background: rgba(10, 10, 20, 0.92);
+  padding: 32px;
+  text-align: center;
+}
+
+.mpv-download-prompt h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.mpv-download-prompt p {
+  margin: 0;
+  color: #999;
+  font-size: 13px;
+}
+
+.mpv-download-icon {
+  color: #6c5ce7;
+  margin-bottom: 4px;
+}
+
+.mpv-download-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  width: 260px;
+}
+
+.mpv-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid rgba(108, 92, 231, 0.4);
+  border-radius: 8px;
+  background: rgba(108, 92, 231, 0.15);
+  color: #ccc;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mpv-dl-btn:hover {
+  background: rgba(108, 92, 231, 0.25);
+  border-color: rgba(108, 92, 231, 0.6);
+  color: #fff;
+}
+
+.mpv-dl-btn.primary {
+  background: #6c5ce7;
+  border-color: #6c5ce7;
+  color: #fff;
+  font-weight: 600;
+}
+
+.mpv-dl-btn.primary:hover {
+  background: #5a4bd1;
+}
+
+.mpv-download-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  width: 260px;
+}
+
+.mpv-dl-bar-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.mpv-dl-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.mpv-dl-msg {
+  font-size: 12px;
+  color: #888;
+}
+
+.mpv-download-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #e74c3c;
+  font-size: 13px;
+}
+
+.mpv-dl-help {
+  color: #888 !important;
+  font-size: 12px !important;
+  line-height: 1.6;
+}
+
+.mpv-dl-help a {
+  color: #6c5ce7;
+}
+
+.mpv-dl-hint {
+  margin-top: 16px !important;
+  color: #555 !important;
+  font-size: 11px !important;
+}
+
+.mpv-dl-hint a {
+  color: #6c5ce7;
+}

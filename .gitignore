@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.qplayer-data/
+.electron-cache/
+*.ndjson
+.env
+debug-*.md
+mpv/mpv.exe
+tools/yt-dlp.exe
